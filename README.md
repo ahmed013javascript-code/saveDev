@@ -13,6 +13,9 @@ SaveDev is a lightweight web application designed for young developers (ages 13â
 - HTML5 & CSS3 (CSS Variables, Dark/Light Themes, RTL/LTR)
 - Vanilla JavaScript (DOM Manipulation & `LocalStorage`)
 
+- ![Uploading saveDev.jpegâ€¦]()
+
+
 ## Project Structure
 ```text
 savedev/
