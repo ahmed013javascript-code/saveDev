@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaveDev | لوحة التحكم</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <img src="images/saveDev.jpeg" alt="SaveDev Logo" class="nav-logo" />
+      <span class="logo">&lt;Save<span>Dev</span> /&gt;</span>
+    </div>
+    <div class="nav-controls">
+      <span id="user-badge" class="user-pill"></span>
+      <div id="live-clock" class="clock">00:00</div>
+      <button id="lang-toggle" class="btn btn-icon">EN</button>
+      <button id="theme-toggle" class="btn btn-icon">☀️</button>
+      <button id="logout-btn" class="btn btn-danger-outline" data-i18n="logoutBtn">خروج</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- البطاقة 1: الحالة الحالية والمؤقت -->
+    <section class="card status-card" id="status-card">
+      <div class="status-badge" id="status-badge">...</div>
+      <h2 id="status-title">...</h2>
+      <p id="status-desc">...</p>
+
+      <div class="timer-box">
+        <div id="timer-display" class="timer">25:00</div>
+        <div class="timer-controls">
+          <button id="start-timer-btn" class="btn btn-primary" data-i18n="startTimer">بدء جلسة برمجة</button>
+          <button id="reset-timer-btn" class="btn btn-secondary" data-i18n="resetTimer">إعادة ضبط</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- البطاقة 2: الأوقات المقترحة -->
+    <section class="card">
+      <h3 data-i18n="suggestedTitle">أفضل أوقات البرمجة المتاحة اليوم</h3>
+      <div id="suggestions-list" class="suggestions-list"></div>
+    </section>
+
+    <!-- البطاقة 3: إضافة أوقات الانشغال / الإخوة الصغار -->
+    <section class="card">
+      <h3 data-i18n="addScheduleTitle">أضف أوقات الانشغال أو الإخوة الصغار</h3>
+      <form id="schedule-form" class="schedule-form">
+        <input type="text" id="event-title" data-i18n-placeholder="activityPlaceholder" placeholder="النشاط (مثلاً: وقت الإخوة الصغار)" required />
+        <select id="event-type">
+          <option value="siblings" data-i18n="typeSiblings">وقت الإخوة الصغار</option>
+          <option value="school" data-i18n="typeSchool">المدرسة / الواجبات</option>
+          <option value="sleep" data-i18n="typeSleep">النوم / الراحة</option>
+        </select>
+        <div class="time-inputs">
+          <label><span data-i18n="fromLabel">من:</span> <input type="time" id="start-time" required /></label>
+          <label><span data-i18n="toLabel">إلى:</span> <input type="time" id="end-time" required /></label>
+        </div>
+        <button type="submit" class="btn btn-primary" data-i18n="addBtn">إضافة للجدول</button>
+      </form>
+
+      <ul id="schedule-list" class="schedule-list"></ul>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

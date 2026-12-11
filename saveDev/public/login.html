@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaveDev | تسجيل الدخول</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand" style="text-decoration: none; color: inherit;">
+      <img src="images/saveDev.jpeg" alt="SaveDev Logo" class="nav-logo" />
+      <span class="logo">&lt;Save<span>Dev</span> /&gt;</span>
+    </a>
+    <div class="nav-controls">
+      <button id="lang-toggle" class="btn btn-icon">EN</button>
+      <button id="theme-toggle" class="btn btn-icon">☀️</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card auth-card">
+      <h2 data-i18n="loginTitle">تسجيل الدخول إلى SaveDev</h2>
+      <p class="muted-text" data-i18n="ageNotice">مخصص للمطورين الشباب من عمر 13 إلى 17 سنة</p>
+
+      <!-- حقل العمر الإلزامي -->
+      <div class="form-group">
+        <label for="user-age" data-i18n="ageLabel">اختر عمرك (13 - 17):</label>
+        <select id="user-age" required>
+          <option value="" disabled selected data-i18n="selectAgePlaceholder">-- اختر العمر --</option>
+          <option value="13">13</option>
+          <option value="14">14</option>
+          <option value="15">15</option>
+          <option value="16">16</option>
+          <option value="17">17</option>
+        </select>
+      </div>
+
+      <!-- تسجيل الدخول عبر Google -->
+      <button type="button" id="google-login-btn" class="btn btn-google">
+        <span data-i18n="googleBtn">المتابعة باستخدام حساب Google</span>
+      </button>
+
+      <div class="divider"><span data-i18n="orDivider">أو بالبريد الإلكتروني</span></div>
+
+      <!-- نموذج البريد الإلكتروني وكلمة المرور -->
+      <form id="email-login-form" class="schedule-form">
+        <input type="email" id="user-email" data-i18n-placeholder="emailPlaceholder" placeholder="البريد الإلكتروني" required />
+        <input type="password" id="user-password" data-i18n-placeholder="passPlaceholder" placeholder="كلمة المرور (6 أحرف على الأقل)" minlength="6" required />
+        <button type="submit" class="btn btn-primary" data-i18n="emailSubmitBtn">دخول إلى لوحة التحكم</button>
+      </form>
+
+      <p id="auth-error" class="error-text"></p>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>
